@@ -1,0 +1,71 @@
+---
+import Seite from './Seite.astro';
+import Kopf from '../components/Kopf.astro';
+import Chat from '../components/Chat.astro';
+import Farbwahl from '../components/Farbwahl.astro';
+import { pfad, texte, type Lang } from '../content/texte';
+import { weg } from '../content/seiten';
+interface Props {
+  lang: Lang;
+  titel: string;
+  beschreibung: string;
+  wege: Record<Lang, string>;
+  aktiv?: string;
+  ld?: Record<string, unknown>;
+  index?: boolean;
+  alternativen?: boolean;
+  art?: 'article' | 'website';
+}
+const { lang, aktiv, ...rest } = Astro.props;
+const bereich = aktiv === 'arbeit' || aktiv === 'projekte' || aktiv === 'gedanken' ? aktiv : undefined,
+  hier = rest.wege[lang];
+const krumen = bereich && [
+  { n: texte[lang].name.join(' '), u: pfad[lang] },
+  { n: texte[lang].nav[bereich], u: weg(lang, bereich) },
+  ...(hier === weg(lang, bereich) ? [] : [{ n: rest.titel.split(' | ')[0], u: hier }]),
+];
+const t = texte[lang],
+  entwurf = import.meta.env.DEV || process.env.VERCEL_ENV === 'preview';
+---
+
+<Seite lang={lang} krumen={krumen} {...rest}>
+  <Kopf lang={lang} wege={rest.wege} aktiv={aktiv} />
+  <main id="inhalt">
+    <slot />
+  </main>
+  <footer class="fuss">
+    <a class="fuss-gross" href="mailto:kontakt@yusefbach.de">
+      <span>{t.kontakt.h}</span>
+      <bdi dir="ltr">kontakt@yusefbach.de</bdi>
+    </a>
+    <ul>
+      <li>
+        <a href={pfad[lang]}>
+          © {new Date().getFullYear()} {t.name.join(' ')}
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/yusef-bach">LinkedIn</a>
+      </li>
+      <li>
+        <a href="https://github.com/yusef03">GitHub</a>
+      </li>
+      <li>
+        <a href="/impressum/" hreflang="de">
+          {t.fuss.impressum}
+        </a>
+      </li>
+      <li>
+        <a href="/datenschutz/" hreflang="de">
+          {t.fuss.datenschutz}
+        </a>
+      </li>
+    </ul>
+  </footer>
+  {entwurf && <Farbwahl />}
+  <Chat lang={lang} />
+</Seite>
+<script>
+  import '../lib/bewegung';
+  import '../lib/unterseite';
+</script>

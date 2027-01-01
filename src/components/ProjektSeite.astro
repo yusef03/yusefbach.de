@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import Unterseite from '../layouts/Unterseite.astro';
+import { suche } from '../content/suche';
+import Teile from './Teile.astro';
+import Roboter from './Roboter.astro';
+import studynexus from '../assets/studynexus.png';
+import phishing from '../assets/projekte/phishing-spiel.png';
+import { projekte, slugs, weg, wege, worte, type Slug } from '../content/seiten';
+import type { Lang } from '../content/texte';
+interface Props {
+  lang: Lang;
+  slug: Slug;
+}
+const { lang, slug } = Astro.props;
+const p = projekte[lang][slug],
+  w = worte[lang],
+  n = slugs[(slugs.indexOf(slug) + 1) % slugs.length],
+  naechstes = projekte[lang][n];
+const bild = slug === 'studynexus' ? studynexus : slug === 'phishing-defender' ? phishing : null;
+const name = lang === 'ar' ? 'يوسف الباش' : 'Yusef Bach';
+---
+
+<Unterseite
+  lang={lang}
+  titel={`${p.n} | ${name}`}
+  beschreibung={suche[lang][slug]}
+  wege={wege('projekte', slug)}
+  aktiv="projekte"
+>
+  <section class:list={['uk', `uk-${slug}`, { 'mit-bild': bild }]}>
+    <div class="uk-innen">
+      <div class="uk-worte">
+        <a class="zurueck" href={weg(lang, 'projekte')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+          {w.alle}
+        </a>
+        <h1>
+          <bdi>{p.n}</bdi>
+        </h1>
+        <p class="uk-satz">{p.satz}</p>
+      </div>
+      {bild && (
+        <div class="uk-bild">
+          <Image
+            src={bild}
+            alt={`${lang === 'ar' ? 'لقطة شاشة' : 'Screenshot'}: ${p.n}`}
+            widths={[640, 960, 1270]}
+            sizes="(max-width: 60rem) 92vw, 48vw"
+            quality={85}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      )}
+      {slug === 'agentic-software-engineering' && <Roboter class="uk-robo denkt" />}
+      {slug === 'diese-website' && <Roboter class="uk-robo" />}
+      {slug === 'community-software' && (
+        <div class="menge" aria-hidden="true">
+          {Array.from({ length: 96 }, () => (
+            <i />
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+  <div class="blatt hell uk-blatt">
+    <dl class="fakten">
+      {p.fakten.map(([a, b]) => (
+        <div>
+          <dt>{a}</dt>
+          <dd>{b}</dd>
+        </div>
+      ))}
+    </dl>
+    <Teile teile={p.teile} lang={lang} />
+    {p.links.length > 0 && (
+      <ul class="teil p-links">
+        {p.links.map(([t, u], i) => (
+          <li>
+            <a class:list={['knopf', { voll: i === 0, leer: i > 0 }]} href={u}>
+              {t}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+  <a class="blatt dunkel naechstes" href={weg(lang, 'projekte', n)}>
+    <span class="wann">{w.naechstes}</span>
+    <strong>
+      <bdi>{naechstes.n}</bdi>
+    </strong>
+    <span>{naechstes.satz}</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  </a>
+</Unterseite>

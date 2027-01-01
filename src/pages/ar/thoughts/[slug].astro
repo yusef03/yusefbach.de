@@ -1,0 +1,7 @@
+---
+import S from '../../../components/GedankenSeite.astro';
+import { beitraege } from '../../../lib/gedanken';
+export const getStaticPaths = async () => (await beitraege('ar')).map((b) => ({ params: { slug: b.slug } }));
+---
+
+<S lang="ar" slug={Astro.params.slug!} />

@@ -1,0 +1,135 @@
+---
+// Zeichnet die Bausteine einer Projektseite.
+import { Image } from 'astro:assets';
+import Film from './Film.astro';
+import Phishing from './Phishing.astro';
+import Roboter from './Roboter.astro';
+import skizze from '../assets/projekte/phishing-skizze.png';
+import fertig from '../assets/projekte/phishing-fertig.png';
+import { texte, type Lang } from '../content/texte';
+import type { Baustein } from '../content/seiten';
+interface Props {
+  teile: Baustein[];
+  lang: Lang;
+}
+const { teile, lang } = Astro.props;
+---
+
+{teile.map((b) => {
+  if (b.art === 'text')
+    return (
+      <section class="teil t-text">
+        <h2 class="auf">{b.h}</h2>
+        <p class="auf">{b.p}</p>
+      </section>
+    );
+  if (b.art === 'film')
+    return (
+      <section class="teil t-film">
+        <div class="t-worte">
+          <h2>{b.h}</h2>
+          <p>{b.p}</p>
+        </div>
+        <Film datei={b.datei} lang={lang} titel={b.h} />
+      </section>
+    );
+  if (b.art === 'fluss')
+    return (
+      <section class="teil t-fluss">
+        <div class="t-kopf">
+          <h2 class="auf">{b.h}</h2>
+          <p>{b.p}</p>
+        </div>
+        <ol class="auf">
+          {b.schritte.map(([n, d]) => (
+            <li>
+              <strong>
+                <bdi>{n}</bdi>
+              </strong>
+              <span>{d}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    );
+  if (b.art === 'zahlen')
+    return (
+      <section class="teil">
+        <dl class="zahlen">
+          {b.liste.map(([z, n]) => (
+            <div class="auf">
+              <dt>{n}</dt>
+              <dd>{z}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    );
+  if (b.art === 'anteil')
+    return (
+      <section class="teil t-anteil">
+        <div>
+          <h2 class="auf">{b.h}</h2>
+          <p>{b.p}</p>
+          <p class="wann">{b.von}</p>
+        </div>
+        <div class="hundert auf" aria-hidden="true">
+          {Array.from({ length: 100 }, (_, i) => (
+            <i class:list={[{ an: i < b.wert }]} />
+          ))}
+        </div>
+      </section>
+    );
+  if (b.art === 'fragen')
+    return (
+      <section class="teil t-fragen">
+        <h2 class="auf">{b.h}</h2>
+        <div>
+          {b.liste.map(([f, a]) => (
+            <details>
+              <summary>
+                {f}
+                <i aria-hidden="true"></i>
+              </summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    );
+  if (b.art === 'spiel')
+    return (
+      <section class="teil t-spiel">
+        <div class="t-worte">
+          <h2>{b.h}</h2>
+          <p>{b.p}</p>
+        </div>
+        <Phishing s={b.s ?? texte[lang].projekte.spiel} />
+      </section>
+    );
+  if (b.art === 'vergleich')
+    return (
+      <section class="teil t-vergleich">
+        <div class="t-kopf">
+          <h2 class="auf">{b.h}</h2>
+          <p>{b.p}</p>
+        </div>
+        <div class="paar auf">
+          <Image src={fertig} alt={b.b} widths={[640, 1100, 1900]} sizes="(max-width: 60rem) 92vw, 60rem" />
+          <Image src={skizze} alt={b.a} widths={[400, 646]} sizes="(max-width: 60rem) 55vw, 26rem" />
+        </div>
+      </section>
+    );
+  return (
+    <section class="teil t-chat">
+      <Roboter />
+      <div>
+        <h2>{b.h}</h2>
+        <p>{b.p}</p>
+        <button class="knopf" type="button" data-chat-auf>
+          {b.knopf}
+        </button>
+      </div>
+    </section>
+  );
+})}

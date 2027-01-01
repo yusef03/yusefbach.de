@@ -1,0 +1,7 @@
+---
+import S from '../../components/ProjektSeite.astro';
+import { slugs, type Slug } from '../../content/seiten';
+export const getStaticPaths = () => slugs.map((slug) => ({ params: { slug } }));
+---
+
+<S lang="de" slug={Astro.params.slug as Slug} />

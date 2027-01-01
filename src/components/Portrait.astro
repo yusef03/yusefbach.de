@@ -1,0 +1,29 @@
+---
+// Das Foto als räumliche Figur. Das Bild selbst bleibt unverändert, dazu kommen Licht, Schatten und eine kleine Drehung.
+// Der Schatten kommt als CSS-Hintergrund, damit Google nicht ihn statt des Fotos als Vorschaubild nimmt.
+import { Image } from 'astro:assets';
+import frei from '../assets/portrait/frei.png';
+import tiefe from '../assets/portrait/tiefe.webp?url';
+interface Props {
+  alt: string;
+}
+---
+
+<div class="hero-bild">
+  <div class="figur" data-figur data-tiefe={tiefe}>
+    <span class="schatten" aria-hidden="true"></span>
+    <Image
+      src={frei}
+      alt={Astro.props.alt}
+      widths={[480, 720, 1080, 1440, 2000]}
+      sizes="(max-width: 60rem) 92vw, min(72svh, 53vw)"
+      format="webp"
+      quality={88}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+</div>
+<script>
+  import '../lib/figur';
+</script>

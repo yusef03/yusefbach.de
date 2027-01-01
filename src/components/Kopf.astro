@@ -1,0 +1,83 @@
+---
+import { langs, pfad, texte, type Lang } from '../content/texte';
+import { weg } from '../content/seiten';
+interface Props {
+  lang: Lang;
+  start?: boolean;
+  wege?: Record<Lang, string>;
+  aktiv?: string;
+}
+const { lang, start = false, wege = pfad, aktiv } = Astro.props;
+const t = texte[lang],
+  h = pfad[lang];
+const kurz: Record<Lang, string> = { de: 'DE', en: 'EN', ar: 'ع' };
+const voll: Record<Lang, string> = { de: 'Deutsch', en: 'English', ar: 'العربية' };
+const links = start
+  ? [
+      ['#arbeit', t.nav.arbeit, 'arbeit'],
+      ['#projekte', t.nav.projekte, 'projekte'],
+      ['#gedanken', t.nav.gedanken, 'gedanken'],
+      ['#werdegang', t.nav.weg, ''],
+      ['#kontakt', t.nav.kontakt, ''],
+    ]
+  : [
+      [weg(lang, 'arbeit'), t.nav.arbeit, 'arbeit'],
+      [weg(lang, 'projekte'), t.nav.projekte, 'projekte'],
+      [weg(lang, 'gedanken'), t.nav.gedanken, 'gedanken'],
+      [`${h}#werdegang`, t.nav.weg, ''],
+      [`${h}#kontakt`, t.nav.kontakt, ''],
+    ];
+---
+
+<a class="skip" href="#inhalt">
+  {t.skip}
+</a>
+<header class="kopf">
+  <a class="marke" href={start ? '#inhalt' : h}>
+    {t.name.join(' ')}
+  </a>
+  <nav aria-label={t.navLabel}>
+    <ul>
+      {links.map(([u, n, id]) => (
+        <li>
+          <a href={u} aria-current={aktiv && id === aktiv ? 'page' : undefined}>
+            {n}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <ul class="sprachen" aria-label={t.sprachLabel}>
+    {langs.map((l) => (
+      <li>
+        <a href={wege[l]} lang={l} hreflang={l} aria-label={voll[l]} aria-current={l === lang ? 'page' : undefined}>
+          {kurz[l]}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <button class="menue-knopf" type="button" popovertarget="menue" aria-label={t.menue}>
+    <i></i>
+    <i></i>
+  </button>
+</header>
+<nav class="menue" id="menue" popover aria-label={t.navLabel}>
+  <ul>
+    {links.map(([u, n]) => (
+      <li>
+        <a href={u}>{n}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+<script>
+  const menue = document.getElementById('menue')!;
+  const alt = !('popover' in HTMLElement.prototype); // iPhones vor iOS 17
+  if (alt) {
+    document.querySelector('.menue-knopf')!.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menue.classList.toggle('offen');
+    });
+    document.addEventListener('click', () => menue.classList.remove('offen'));
+  } else menue.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menue.hidePopover()));
+</script>

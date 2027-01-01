@@ -1,0 +1,126 @@
+---
+import '@fontsource-variable/readex-pro/wght.css';
+import latein from '@fontsource-variable/readex-pro/files/readex-pro-latin-wght-normal.woff2?url';
+import arabisch from '@fontsource-variable/readex-pro/files/readex-pro-arabic-wght-normal.woff2?url';
+import '../styles/global.css';
+import '../styles/unterseiten.css';
+import { langs, pfad, texte, type Lang } from '../content/texte';
+interface Props {
+  lang: Lang;
+  titel?: string;
+  beschreibung?: string;
+  wege?: Record<Lang, string>;
+  ld?: Record<string, unknown>;
+  krumen?: { n: string; u: string }[];
+  index?: boolean;
+  alternativen?: boolean;
+  art?: 'profile' | 'article' | 'website';
+}
+const { lang, wege = pfad, index = true, alternativen = true } = Astro.props;
+const t = texte[lang],
+  start = wege === pfad;
+const titel = Astro.props.titel ?? t.titel,
+  beschreibung = Astro.props.beschreibung ?? t.beschreibung,
+  art = Astro.props.art ?? (start ? 'profile' : 'website');
+const site = Astro.site!;
+const abs = (p: string) => new URL(p, site).href;
+// Feste Adressen ohne Prüfsumme, damit Suchmaschinen Foto, Logo und Vorschaukarte dauerhaft wiederfinden.
+const karte = abs(`/bilder/yusef-bach-karte-${lang}.jpg`);
+const website = {
+  '@type': 'WebSite',
+  '@id': abs('/#website'),
+  url: abs('/'),
+  name: 'Yusef Bach',
+  alternateName: ['yusefbach.de', 'يوسف الباش'],
+  inLanguage: langs,
+  publisher: { '@id': abs('/#person') },
+};
+const person = {
+  '@type': 'ProfilePage',
+  '@id': abs(`${pfad[lang]}#profil`),
+  url: abs(pfad[lang]),
+  name: t.titel,
+  inLanguage: lang,
+  isPartOf: { '@id': abs('/#website') },
+  primaryImageOfPage: abs('/bilder/yusef-bach.jpg'),
+  mainEntity: {
+    '@type': 'Person',
+    '@id': abs('/#person'),
+    name: 'Yusef Bach',
+    alternateName: 'يوسف الباش',
+    url: abs('/'),
+    image: [abs('/bilder/yusef-bach.jpg'), abs('/bilder/yusef-bach-quadrat.jpg')],
+    jobTitle: t.jobTitle,
+    description: t.beschreibung,
+    worksFor: { '@type': 'Organization', name: 'HDI Group' },
+    affiliation: { '@type': 'CollegeOrUniversity', name: 'Hochschule Hannover' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Hannover', addressCountry: 'DE' },
+    knowsLanguage: ['de', 'ar', 'en'],
+    knowsAbout: [
+      'AI agents',
+      'Process automation',
+      'Retrieval-augmented generation',
+      'AI governance',
+      'Microsoft Copilot Studio',
+      'Microsoft Power Platform',
+      'Dataverse',
+    ],
+    sameAs: ['https://www.linkedin.com/in/yusef-bach', 'https://github.com/yusef03'],
+  },
+};
+const krumen = Astro.props.krumen && {
+  '@type': 'BreadcrumbList',
+  itemListElement: Astro.props.krumen.map((k, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: k.n,
+    item: abs(k.u),
+  })),
+};
+const daten = index ? [...(start ? [website, person] : []), Astro.props.ld, krumen].filter(Boolean) : [];
+---
+
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titel}</title>
+    <meta name="description" content={beschreibung} />
+    <meta name="robots" content={index ? 'index, follow, max-image-preview:large' : 'noindex, follow'} />
+    <link rel="canonical" href={abs(wege[lang])} />
+    {alternativen && langs.map((l) => <link rel="alternate" hreflang={l} href={abs(wege[l])} />)}
+    {alternativen && <link rel="alternate" hreflang="x-default" href={abs(wege.de)} />}
+    <meta property="og:site_name" content="Yusef Bach" />
+    <meta property="og:locale" content={{ de: 'de_DE', en: 'en_GB', ar: 'ar_AR' }[lang]} />
+    <meta property="og:type" content={art} />
+    <meta property="og:title" content={titel} />
+    <meta property="og:description" content={beschreibung} />
+    <meta property="og:url" content={abs(wege[lang])} />
+    <meta property="og:image" content={karte} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.hero.foto} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="font" type="font/woff2" href={lang === 'ar' ? arabisch : latein} crossorigin />
+    <meta name="theme-color" content="#1b1d21" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    {daten.length > 0 && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': daten }).replace(/</g, '\u003c')}
+      />
+    )}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

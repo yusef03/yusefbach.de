@@ -1,0 +1,59 @@
+---
+import Unterseite from '../layouts/Unterseite.astro';
+import { projekte, slugs, weg, wege, worte } from '../content/seiten';
+import type { Lang } from '../content/texte';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props,
+  w = worte[lang],
+  name = lang === 'ar' ? 'يوسف الباش' : 'Yusef Bach';
+---
+
+<Unterseite
+  lang={lang}
+  titel={`${w.projekteH} | ${name}`}
+  beschreibung={`${w.projekteS} ${slugs.map((s) => projekte[lang][s].n).join(', ')}.`}
+  wege={wege('projekte')}
+  aktiv="projekte"
+>
+  <section class="uk uk-kurz">
+    <div class="uk-innen">
+      <div class="uk-worte">
+        <h1>{w.projekteH}</h1>
+        <p class="uk-satz">{w.projekteS}</p>
+      </div>
+    </div>
+  </section>
+  <div class="blatt hell uk-blatt">
+    <ul class="reihe">
+      {slugs.map((s) => {
+        const p = projekte[lang][s];
+        return (
+          <li class="auf">
+            <a href={weg(lang, 'projekte', s)}>
+              <strong>
+                <bdi>{p.n}</bdi>
+              </strong>
+              <span>{p.satz}</span>
+              <span class="wann">{p.z}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <section class="teil t-text klein">
+      <h2>{w.klein}</h2>
+      <div>
+        <h3>{w.cv[0]}</h3>
+        <p>{w.cv[1]}</p>
+        <a class="knopf leer" href="https://github.com/yusef03/Custom-Modern-Html-CV">
+          {w.code}
+        </a>
+      </div>
+    </section>
+  </div>
+</Unterseite>

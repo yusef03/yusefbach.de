@@ -1,0 +1,86 @@
+---
+// Scroll-Bühne: Aus einem Agenten wächst in vier Schritten ein ganzes System.
+import Roboter from './Roboter.astro';
+import type { Texte } from '../content/texte';
+interface Props {
+  a: Texte['arbeit'];
+}
+const { a } = Astro.props;
+const s = a.szene;
+// Die Linien passen zum Raster der Szene (Zeilenmitten bei 16,9 %, 48,5 % und 73,5 %).
+const oben = ['M50 48C50 32 16.700 40 16.700 17', 'M50 48V17', 'M50 48C50 32 83.300 40 83.300 17'],
+  unten = ['M50 48C50 63 16.700 56 16.700 73.500', 'M50 48V73.500', 'M50 48C50 63 83.300 56 83.300 73.500'];
+---
+
+<div class="buehne" data-buehne>
+  <div class="pin" data-schritt="0">
+    <div class="erzaehler">
+      <ol class="saetze">
+        {a.schritte.map((x, i) => (
+          <li class:list={{ an: i === 0 }}>
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="punkte" aria-hidden="true">
+        {a.schritte.map(() => (
+          <i></i>
+        ))}
+      </div>
+    </div>
+    <div class="szene" aria-hidden="true">
+      <div class="rahmen"></div>
+      <div class="netz">
+        <svg class="linien" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <g class="l-oben">
+            {oben.map((d) => (
+              <path d={d} />
+            ))}
+          </g>
+          <g class="l-unten">
+            {unten.map((d) => (
+              <path d={d} />
+            ))}
+          </g>
+          <g class="strom">
+            {[...oben, ...unten].map((d) => (
+              <path d={d} />
+            ))}
+          </g>
+        </svg>
+        {s.agenten.map((n) => (
+          <div class="knoten agent">
+            <Roboter />
+            <span>{n}</span>
+            <svg class="ok" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="12" />
+              <path d="M7 12.500l3.500 3.500L17 9" />
+            </svg>
+          </div>
+        ))}
+        <div class="haupt">
+          <Roboter />
+        </div>
+        {s.systeme.map((n) => (
+          <div class="knoten system">
+            <span>{n}</span>
+            <svg class="ok" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="12" />
+              <path d="M7 12.500l3.500 3.500L17 9" />
+            </svg>
+          </div>
+        ))}
+        <div class="schutz">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3l7.500 2.800v5.400c0 4.700-3.100 8.200-7.500 9.800-4.400-1.600-7.500-5.100-7.500-9.800V5.800z" />
+            <path d="M8.500 12l2.500 2.500 4.500-5" />
+          </svg>
+          {s.schutz}
+        </div>
+      </div>
+      <p class="b ich rede">{s.frage}</p>
+      <p class="b er rede">{s.antwort}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+---
+import type { Texte } from '../content/texte';
+interface Props {
+  s: Texte['projekte']['spiel'];
+}
+const { s } = Astro.props;
+---
+
+<div
+  class="spiel"
+  data-nosnippet
+  data-spiel
+  data-richtig={s.richtig}
+  data-daneben={s.daneben}
+  data-weiter={s.weiter}
+  data-nochmal={s.nochmal}
+  data-ergebnis={s.ergebnis}
+>
+  <div class="mails">
+    {s.mails.map((m, i) => (
+      <article class="mail" data-falsch={String(m.f)} data-warum={m.w} hidden={i > 0}>
+        <p class="von">
+          {s.von} <bdi>{m.v}</bdi>
+        </p>
+        <h4>{m.b}</h4>
+        <p>{m.t}</p>
+      </article>
+    ))}
+  </div>
+  <p class="urteil" role="status"></p>
+  <div class="tasten">
+    <button type="button" data-wahl="false">
+      {s.echt}
+    </button>
+    <button type="button" data-wahl="true">
+      {s.falsch}
+    </button>
+    <button type="button" data-naechste hidden>
+      {s.weiter}
+    </button>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-spiel]').forEach((sp) => {
+    const mails = [...sp.querySelectorAll<HTMLElement>('.mail')],
+      urteil = sp.querySelector<HTMLElement>('.urteil')!;
+    const wahl = [...sp.querySelectorAll<HTMLButtonElement>('[data-wahl]')],
+      weiter = sp.querySelector<HTMLButtonElement>('[data-naechste]')!;
+    let i = 0,
+      punkte = 0;
+    const zeige = () => {
+      mails.forEach((m, k) => {
+        m.hidden = k !== i;
+        m.classList.remove('gut', 'schlecht');
+      });
+      wahl.forEach((b) => (b.hidden = false));
+      weiter.hidden = true;
+      urteil.textContent = '';
+    };
+    wahl.forEach((b) =>
+      b.addEventListener('click', () => {
+        const m = mails[i],
+          ok = b.dataset.wahl === m.dataset.falsch;
+        if (ok) punkte++;
+        m.classList.add(ok ? 'gut' : 'schlecht');
+        const ende = i === mails.length - 1;
+        urteil.textContent = `${ok ? sp.dataset.richtig : sp.dataset.daneben} ${m.dataset.warum}${ende ? ` ${punkte} ${sp.dataset.ergebnis}.` : ''}`;
+        wahl.forEach((x) => (x.hidden = true));
+        weiter.hidden = false;
+        weiter.textContent = (ende ? sp.dataset.nochmal : sp.dataset.weiter)!;
+        weiter.focus({ preventScroll: true });
+      }),
+    );
+    weiter.addEventListener('click', () => {
+      if (i === mails.length - 1) {
+        i = 0;
+        punkte = 0;
+      } else i++;
+      zeige();
+      wahl[0].focus({ preventScroll: true });
+    });
+  });
+</script>

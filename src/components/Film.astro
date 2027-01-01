@@ -1,0 +1,39 @@
+---
+import { getImage } from 'astro:assets';
+import { worte } from '../content/seiten';
+import type { Lang } from '../content/texte';
+interface Props {
+  datei: string;
+  lang: Lang;
+  titel: string;
+}
+const { datei, lang, titel } = Astro.props;
+const bilder = import.meta.glob<{ default: ImageMetadata }>('../assets/projekte/*.png', { eager: true });
+const poster = await getImage({
+  src: bilder[`../assets/projekte/${datei}.png`].default,
+  width: 1280,
+  format: 'webp',
+  quality: 80,
+});
+const w = worte[lang];
+---
+
+<div class="film" data-film>
+  <video
+    src={`/filme/${datei}.mp4`}
+    poster={poster.src}
+    width="1280"
+    height="720"
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-label={titel}
+  ></video>
+  <button type="button" data-an={w.spielen} data-aus={w.pause} aria-label={w.spielen as string}>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="f-an" d="M8 5.500v13l11-6.500z" />
+      <path class="f-aus" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" />
+    </svg>
+  </button>
+</div>

@@ -1,0 +1,213 @@
+---
+import Roboter from './Roboter.astro';
+import { texte, type Lang } from '../content/texte';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = texte[lang].chat;
+---
+
+<button class="frag" type="button" data-chat-auf aria-haspopup="dialog" aria-label={c.knopf} hidden>
+  <span class="frag-text">{c.knopf}</span>
+  <span class="frag-glas">
+    <Roboter />
+  </span>
+</button>
+<dialog
+  class="chat"
+  aria-labelledby="chat-h"
+  data-lang={lang}
+  data-fehler={c.fehler}
+  data-limit={c.limit}
+  data-denkt={c.denkt}
+>
+  <header>
+    <Roboter />
+    <div>
+      <h2 id="chat-h">{c.h}</h2>
+      <p>{c.status}</p>
+    </div>
+    <button class="zu" type="button" aria-label={c.zu}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </header>
+  <div class="verlauf" role="log" aria-live="polite" tabindex="0">
+    <p class="blase">{c.start}</p>
+    <div class="vorschlaege">
+      {c.fragen.map((f) => (
+        <button type="button">{f}</button>
+      ))}
+    </div>
+  </div>
+  <form>
+    <input
+      name="frage"
+      type="text"
+      maxlength="400"
+      autocomplete="off"
+      enterkeyhint="send"
+      placeholder={c.feld}
+      aria-label={c.feld}
+      required
+    />
+    <button class="senden" type="submit" aria-label={c.senden}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6" />
+      </svg>
+    </button>
+  </form>
+  <p class="info">{c.info}</p>
+</dialog>
+<script>
+  const chat = document.querySelector<HTMLDialogElement>('.chat')!;
+  const fab = document.querySelector<HTMLButtonElement>('.frag')!;
+  const verlauf = chat.querySelector<HTMLElement>('.verlauf')!;
+  const form = chat.querySelector('form')!;
+  const feld = form.querySelector('input')!;
+  const senden = form.querySelector('button')!;
+  const robo = chat.querySelector('.robo')!;
+  type Zug = { rolle: 'ich' | 'assistent'; text: string };
+  const zuege: Zug[] = [];
+  fab.hidden = false;
+
+  // Handy: Fenster exakt auf den sichtbaren Bereich über der Tastatur setzen.
+  const vv = window.visualViewport;
+  const anpassen = () => {
+    if (!vv || !chat.open) return;
+    chat.style.setProperty('--vv-h', `${vv.height}px`);
+    chat.style.setProperty('--vv-top', `${vv.offsetTop}px`);
+    chat.classList.toggle('tippt', window.innerHeight - vv.height > 120 || vv.height < 420);
+  };
+  vv?.addEventListener('resize', () => {
+    anpassen();
+    verlauf.scrollTop = verlauf.scrollHeight;
+  });
+  vv?.addEventListener('scroll', anpassen);
+
+  const oeffnen = () => {
+    if (chat.open) return;
+    chat.showModal();
+    anpassen();
+    if (matchMedia('(pointer: fine)').matches) feld.focus();
+    else verlauf.focus({ preventScroll: true });
+  };
+  document.querySelectorAll('[data-chat-auf]').forEach((b) => b.addEventListener('click', oeffnen));
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      oeffnen();
+    }
+  });
+  chat.querySelector('.zu')!.addEventListener('click', () => chat.close());
+  chat.addEventListener('click', (e) => {
+    if (e.target === chat) chat.close();
+  });
+  // Beschriftung nur am Seitenanfang zeigen, danach bleibt die Figur allein.
+  // Auf dem Handy weicht sie beim Herunterscrollen aus, damit sie keine Knöpfe verdeckt.
+  let zuletzt = scrollY;
+  const text = () => {
+    const y = scrollY;
+    fab.classList.toggle('klein', y > 160);
+    if (Math.abs(y - zuletzt) > 6) {
+      fab.classList.toggle(
+        'weg',
+        y > zuletzt && y > 160 && y + innerHeight < document.documentElement.scrollHeight - 240,
+      );
+      zuletzt = y;
+    }
+  };
+  addEventListener('scroll', text, { passive: true });
+  text();
+
+  // Steht die Figur gerade auf der Bühne oder im Kontakt, verschwindet sie hier unten.
+  const buehnen = new Set<Element>();
+  const io = new IntersectionObserver(
+    (es) => {
+      es.forEach((e) => (e.isIntersecting ? buehnen.add(e.target) : buehnen.delete(e.target)));
+      fab.classList.toggle('auf-buehne', buehnen.size > 0);
+    },
+    { threshold: 0.35 },
+  );
+  document.querySelectorAll('.szene, .gast').forEach((e) => io.observe(e));
+
+  const blase = (inhalt: string, art = '') => {
+    const p = document.createElement('p');
+    p.className = `blase ${art}`;
+    p.dir = 'auto';
+    p.textContent = inhalt; // nur Text, nie HTML
+    verlauf.append(p);
+    return p;
+  };
+  // Nur diese festen Ziele werden zu Links. Alles andere bleibt reiner Text.
+  const ZIEL =
+    /(kontakt@yusefbach\.de|linkedin\.com\/in\/yusef-bach|github\.com\/yusef03(?:\/(?:PhishingDefender|studynexus))?)/g;
+  const schreibe = (p: HTMLElement, inhalt: string) =>
+    p.replaceChildren(
+      ...inhalt.split(ZIEL).map((t, i) => {
+        if (i % 2 === 0) return t;
+        const a = document.createElement('a');
+        a.textContent = t;
+        a.dir = 'ltr';
+        a.href = t.includes('@') ? `mailto:${t}` : `https://${t}`;
+        if (!t.includes('@')) {
+          a.target = '_blank';
+          a.rel = 'noopener';
+        }
+        return a;
+      }),
+    );
+  const warte = () => {
+    const p = blase('', 'warte');
+    p.setAttribute('aria-label', chat.dataset.denkt!);
+    for (let i = 0; i < 3; i++) p.append(document.createElement('i'));
+    return p;
+  };
+  async function frage(inhalt: string) {
+    if (!inhalt || senden.disabled) return;
+    chat.querySelector('.vorschlaege')?.remove();
+    blase(inhalt, 'ich');
+    senden.disabled = true;
+    feld.value = '';
+    robo.classList.add('denkt');
+    const antwort = warte();
+    verlauf.scrollTop = verlauf.scrollHeight;
+    let ergebnis = chat.dataset.fehler!;
+    try {
+      const r = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ frage: inhalt, lang: chat.dataset.lang, verlauf: zuege.slice(-6) }),
+        signal: AbortSignal.timeout(28000),
+      });
+      if (r.status === 429) ergebnis = chat.dataset.limit!;
+      else {
+        const d = await r.json();
+        if (!r.ok || typeof d.antwort !== 'string') throw new Error();
+        ergebnis = d.antwort;
+        zuege.push({ rolle: 'ich', text: inhalt }, { rolle: 'assistent', text: d.antwort });
+      }
+    } catch {
+      /* Fehlertext bleibt stehen */
+    }
+    antwort.classList.remove('warte');
+    antwort.removeAttribute('aria-label');
+    schreibe(antwort, ergebnis);
+    senden.disabled = false;
+    robo.classList.remove('denkt');
+    // Passt die Antwort ins Fenster, ganz nach unten; sonst an ihren Anfang.
+    verlauf.scrollTop =
+      antwort.offsetHeight + 40 < verlauf.clientHeight
+        ? verlauf.scrollHeight
+        : antwort.offsetTop - verlauf.offsetTop - 12;
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    frage(feld.value.trim());
+  });
+  chat
+    .querySelectorAll('.vorschlaege button')
+    .forEach((b) => b.addEventListener('click', () => frage(b.textContent!.trim())));
+</script>

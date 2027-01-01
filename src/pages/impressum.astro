@@ -1,0 +1,42 @@
+---
+import Unterseite from '../layouts/Unterseite.astro';
+import anschrift from '../content/recht/anschrift.json';
+const w = { de: '/impressum/', en: '/en/', ar: '/ar/' };
+---
+
+<Unterseite
+  lang="de"
+  titel="Impressum | Yusef Bach"
+  beschreibung="Impressum von yusefbach.de"
+  wege={w}
+  alternativen={false}
+>
+  <section class="uk uk-kurz">
+    <div class="uk-innen">
+      <div class="uk-worte">
+        <h1>Impressum</h1>
+        <p class="uk-satz">Angaben gemäß § 5 DDG</p>
+      </div>
+    </div>
+  </section>
+  <div class="blatt hell uk-blatt">
+    <div class="prosa">
+      <h2>Kontakt</h2>
+      <p>
+        {anschrift.map((z, i) => (
+          <Fragment>
+            {i > 0 && <br />}
+            {z}
+          </Fragment>
+        ))}
+      </p>
+      <h2>Verantwortlich für den Inhalt</h2>
+      <p>Yusef Bach, Anschrift wie oben</p>
+      <h2>Haftung</h2>
+      <p>
+        Die Inhalte dieser Seite habe ich mit größter Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität
+        kann ich trotzdem keine Gewähr übernehmen. Für Inhalte verlinkter Seiten sind deren Betreiber verantwortlich.
+      </p>
+    </div>
+  </div>
+</Unterseite>

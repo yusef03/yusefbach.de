@@ -1,0 +1,239 @@
+---
+import { Image } from 'astro:assets';
+import Seite from '../layouts/Seite.astro';
+import Kopf from './Kopf.astro';
+import Chat from './Chat.astro';
+import Farbwahl from './Farbwahl.astro';
+import Buehne from './Buehne.astro';
+import Phishing from './Phishing.astro';
+import Portrait from './Portrait.astro';
+import Roboter from './Roboter.astro';
+import studynexus from '../assets/studynexus.png';
+import { texte, type Lang } from '../content/texte';
+import { weg, worte } from '../content/seiten';
+import { beitraege } from '../lib/gedanken';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const entwurf = import.meta.env.DEV || process.env.VERCEL_ENV === 'preview';
+const t = texte[lang],
+  p = t.projekte,
+  w = worte[lang],
+  gedanken = await beitraege(lang);
+const cv = lang === 'de' ? '/docs/lebenslauf-yusef-bach.pdf' : '/docs/cv-yusef-bach.pdf';
+---
+
+<Seite lang={lang}>
+  <Kopf lang={lang} start />
+
+  <main id="inhalt">
+    <section class="hero">
+      <h1>
+        <span>
+          <b>{t.name[0]}</b>
+        </span>{' '}
+        <span>
+          <b>{t.name[1]}</b>
+        </span>
+      </h1>
+      <Portrait alt={t.hero.foto} />
+      <div class="hero-text">
+        <p class="satz">{t.hero.satz}</p>
+        <div class="hero-rechts">
+          <p class="rolle">{t.hero.rolle}</p>
+          <div class="taten">
+            <a class="knopf" href="#arbeit">
+              {t.hero.cta}
+            </a>
+            <a class="knopf leise" href={cv}>
+              {t.hero.cv}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blatt hell" id="arbeit">
+      <div class="titel">
+        <h2 class="auf">{t.arbeit.h}</h2>
+        <p class="leiser">{t.arbeit.beispiel}</p>
+      </div>
+      <Buehne a={t.arbeit} />
+      <p class="laut" data-laut>
+        {t.arbeit.laut.split(' ').map((w) => (
+          <Fragment>
+            <span>{w}</span>{' '}
+          </Fragment>
+        ))}
+      </p>
+      <p class="werkzeuge">{t.arbeit.werkzeuge}</p>
+      <p class="laut-mehr">
+        <a class="knopf voll" href={weg(lang, 'arbeit')}>
+          {w.arbeitMehr}
+        </a>
+      </p>
+    </section>
+
+    <section class="blatt dunkel" id="projekte">
+      <div class="titel">
+        <h2 class="auf">{p.h}</h2>
+      </div>
+      <div class="stapel">
+        <article class="projekt p1">
+          <div class="p-text">
+            <h3>
+              <a class="flaeche" href={weg(lang, 'projekte', 'studynexus')}>
+                StudyNexus
+              </a>
+            </h3>
+            <p class="wann">{p.studynexus.z}</p>
+            <p>{p.studynexus.d}</p>
+            <p class="wann">
+              <bdi>{p.studynexus.s}</bdi>
+            </p>
+            <span class="knopf" aria-hidden="true">
+              {w.ansehen}
+            </span>
+          </div>
+          <div class="p-bild">
+            <Image
+              src={studynexus}
+              alt={`${p.bild} StudyNexus`}
+              widths={[640, 960, 1270]}
+              sizes="(max-width: 60rem) 92vw, 52vw"
+              quality={85}
+            />
+          </div>
+        </article>
+        <article class="projekt p2">
+          <div class="p-text">
+            <h3>Phishing Defender</h3>
+            <p class="wann">{p.phishing.z}</p>
+            <p>{p.phishing.d}</p>
+            <p class="wann">
+              <bdi>{p.phishing.s}</bdi>
+            </p>
+            <a
+              class="knopf"
+              href={weg(lang, 'projekte', 'phishing-defender')}
+              aria-label={`${w.ansehen}: Phishing Defender`}
+            >
+              {w.ansehen}
+            </a>
+          </div>
+          <Phishing s={p.spiel} />
+        </article>
+        <article class="projekt p3">
+          <p class="gross">{p.paper.frage}</p>
+          <Roboter class="gross-robo denkt" />
+          <div class="p-text">
+            <h3>
+              <a class="flaeche" href={weg(lang, 'projekte', 'agentic-software-engineering')}>
+                <bdi>Agentic Software Engineering</bdi>
+              </a>
+            </h3>
+            <p class="wann">{p.paper.z}</p>
+            <p>{p.paper.d}</p>
+            <span class="knopf" aria-hidden="true">
+              {w.ansehen}
+            </span>
+          </div>
+        </article>
+      </div>
+      <p class="stapel-mehr">
+        <a class="knopf leise" href={weg(lang, 'projekte')}>
+          {w.alle}
+        </a>
+      </p>
+    </section>
+
+    <section class="blatt hell" id="gedanken">
+      <div class="titel">
+        <h2 class="auf">{t.gedanken.h}</h2>
+      </div>
+      <ul class="artikel">
+        {gedanken.slice(0, 2).map((g) => (
+          <li>
+            <a href={weg(lang, 'gedanken', g.slug)}>
+              <strong>{g.data.titel}</strong>
+              <span>{g.data.unter}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="titel zweiter" id="werdegang">
+        <h2 class="auf">{t.weg.h}</h2>
+      </div>
+      <ol class="laufbahn">
+        {t.weg.liste.map((x, i) => (
+          <li>
+            <span class="wann">{x.z}</span>
+            <div>
+              <h3>{x.o}</h3>
+              <p>{x.r}</p>
+              {x.x && (
+                <p class="preis">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8z" />
+                  </svg>
+                  {x.x}
+                </p>
+              )}
+              {i === 0 && (
+                <p>
+                  <a class="textlink" href={weg(lang, 'arbeit')}>
+                    {w.arbeitMehr}
+                  </a>
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="sprachsatz">{t.weg.sprachen}</p>
+    </section>
+
+    <section class="blatt warm" id="kontakt">
+      <Roboter class="gast" />
+      <h2 class="auf">{t.kontakt.h}</h2>
+      <p>{t.kontakt.p}</p>
+      <a class="mail-knopf" href="mailto:kontakt@yusefbach.de" dir="ltr">
+        kontakt@yusefbach.de
+      </a>
+      <ul class="wege">
+        <li>
+          <a href="https://www.linkedin.com/in/yusef-bach">LinkedIn</a>
+        </li>
+        <li>
+          <a href="https://github.com/yusef03">GitHub</a>
+        </li>
+        <li>
+          <a href={cv} hreflang={lang === 'de' ? 'de' : 'en'}>
+            {t.hero.cv}
+          </a>
+        </li>
+        <li>
+          <button type="button" data-chat-auf>
+            {t.kontakt.bot}
+          </button>
+        </li>
+      </ul>
+      <footer>
+        <span>
+          © {new Date().getFullYear()} {t.name.join(' ')} · <bdi>{t.nameZwei}</bdi>
+        </span>
+        <a href="/impressum/">{t.fuss.impressum}</a>
+        <a href="/datenschutz/">{t.fuss.datenschutz}</a>
+      </footer>
+    </section>
+  </main>
+  {entwurf && <Farbwahl />}
+  <Chat lang={lang} />
+</Seite>
+<script>
+  import '../lib/bewegung';
+</script>

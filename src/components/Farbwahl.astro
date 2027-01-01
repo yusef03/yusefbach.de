@@ -1,0 +1,101 @@
+---
+// Nur im Entwurf sichtbar (lokal und in der Vercel-Vorschau): Farbwelten vergleichen.
+const farben = [
+  ['graphit', 'Graphit'],
+  ['mitternacht', 'Mitternacht'],
+  ['petrol', 'Petrol'],
+];
+---
+
+<div class="farbwahl" role="group" aria-label="Farbwelt (nur im Entwurf)">
+  {farben.map(([id, name]) => (
+    <button type="button" data-setze={id} aria-pressed="false">
+      <i data-farbe={id}></i>
+      {name}
+    </button>
+  ))}
+</div>
+<style>
+  .farbwahl {
+    position: fixed;
+    z-index: 24;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    inset-inline-start: max(1rem, env(safe-area-inset-left));
+    display: flex;
+    gap: 0.15rem;
+    padding: 0.25rem;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.94);
+    color: #17191d;
+    box-shadow: 0 0.75rem 2rem rgb(8 12 20 / 0.28);
+    font-size: 0.875rem;
+  }
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 0.9rem 0 0.6rem;
+    border: 0;
+    border-radius: 99px;
+    background: none;
+  }
+  button[aria-pressed='true'] {
+    background: #e3e6eb;
+    font-weight: 550;
+  }
+  i {
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--flaeche) 50%, var(--akzent) 50%);
+  }
+  /* Handy und Tablet: nur ein runder Knopf am Rand, jeder Tipp zeigt die nächste Farbwelt */
+  @media (max-width: 60rem) {
+    .farbwahl {
+      inset: 50% 0 auto auto;
+      padding: 0.15rem;
+      border-radius: 99px 0 0 99px;
+    }
+    [dir='rtl'] .farbwahl {
+      inset: 50% auto auto 0;
+      border-radius: 0 99px 99px 0;
+    }
+    .farbwahl button {
+      display: none;
+      font-size: 0;
+      gap: 0;
+      padding: 0 0.7rem;
+    }
+    .farbwahl button[aria-pressed='true'] + button,
+    .farbwahl:has(button:last-of-type[aria-pressed='true']) button:first-of-type {
+      display: flex;
+    }
+  }
+</style>
+<script>
+  const wurzel = document.documentElement,
+    knoepfe = [...document.querySelectorAll<HTMLButtonElement>('[data-setze]')];
+  const setze = (f: string) => {
+    if (!knoepfe.some((k) => k.dataset.setze === f)) return;
+    wurzel.dataset.farbe = f;
+    knoepfe.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.setze === f)));
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', getComputedStyle(wurzel).getPropertyValue('--grund').trim());
+    try {
+      sessionStorage.setItem('farbe', f);
+    } catch {
+      /* Speicher gesperrt: Die Wahl gilt dann nur für diese Seite. */
+    }
+    document.dispatchEvent(new Event('farbe'));
+  };
+  let start = new URLSearchParams(location.search).get('farbe');
+  try {
+    start ??= sessionStorage.getItem('farbe');
+  } catch {
+    /* Speicher gesperrt: Die Wahl gilt dann nur für diese Seite. */
+  }
+  setze(start ?? 'graphit');
+  knoepfe.forEach((k) => k.addEventListener('click', () => setze(k.dataset.setze!)));
+</script>

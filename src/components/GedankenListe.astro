@@ -1,0 +1,46 @@
+---
+import Unterseite from '../layouts/Unterseite.astro';
+import { weg, wege, worte } from '../content/seiten';
+import { texte, type Lang } from '../content/texte';
+import { beitraege, datum } from '../lib/gedanken';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props,
+  w = worte[lang],
+  h = texte[lang].gedanken.h,
+  liste = await beitraege(lang);
+---
+
+<Unterseite
+  lang={lang}
+  titel={`${h} | ${lang === 'ar' ? 'يوسف الباش' : 'Yusef Bach'}`}
+  beschreibung={`${w.gedankenS} ${liste.map((b) => b.data.titel).join(', ')}.`}
+  wege={wege('gedanken')}
+  aktiv="gedanken"
+>
+  <section class="uk uk-kurz">
+    <div class="uk-innen">
+      <div class="uk-worte">
+        <h1>{h}</h1>
+        <p class="uk-satz">{w.gedankenS}</p>
+      </div>
+    </div>
+  </section>
+  <div class="blatt hell uk-blatt">
+    <ul class="reihe">
+      {liste.map((b) => (
+        <li class="auf">
+          <a href={weg(lang, 'gedanken', b.slug)}>
+            <strong>{b.data.titel}</strong>
+            <span>{b.data.unter}</span>
+            <span class="wann">{datum(b.data.datum, lang)}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Unterseite>

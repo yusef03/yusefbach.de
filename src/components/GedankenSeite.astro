@@ -1,0 +1,76 @@
+---
+import { render } from 'astro:content';
+import Unterseite from '../layouts/Unterseite.astro';
+import { weg, wege, worte } from '../content/seiten';
+import type { Lang } from '../content/texte';
+import { beitraege, datum } from '../lib/gedanken';
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+const { lang, slug } = Astro.props,
+  w = worte[lang],
+  alle = await beitraege(lang);
+const i = alle.findIndex((b) => b.slug === slug),
+  b = alle[i],
+  n = alle[(i + 1) % alle.length],
+  { Content } = await render(b);
+const ld = {
+  '@type': 'BlogPosting',
+  headline: b.data.titel,
+  description: b.data.suche ?? b.data.unter,
+  image: new URL(`/bilder/yusef-bach-karte-${lang}.jpg`, Astro.site).href,
+  mainEntityOfPage: new URL(weg(lang, 'gedanken', slug), Astro.site).href,
+  datePublished: b.data.datum.toISOString().slice(0, 10),
+  inLanguage: lang,
+  url: new URL(weg(lang, 'gedanken', slug), Astro.site).href,
+  author: { '@type': 'Person', '@id': new URL('/#person', Astro.site).href, name: 'Yusef Bach', url: Astro.site!.href },
+};
+---
+
+<Unterseite
+  lang={lang}
+  titel={`${b.data.titel} | ${lang === 'ar' ? 'يوسف الباش' : 'Yusef Bach'}`}
+  beschreibung={b.data.suche ?? b.data.unter}
+  wege={wege('gedanken', slug)}
+  aktiv="gedanken"
+  ld={ld}
+  art="article"
+>
+  <article>
+    <header class="uk uk-artikel">
+      <div class="uk-innen">
+        <div class="uk-worte">
+          <a class="zurueck" href={weg(lang, 'gedanken')}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+            {w.zurueckG}
+          </a>
+          <h1>{b.data.titel}</h1>
+          <p class="uk-satz">{b.data.unter}</p>
+          <p class="uk-klein">
+            <time datetime={b.data.datum.toISOString().slice(0, 10)}>{datum(b.data.datum, lang)}</time>
+            <span>
+              {b.data.minuten} {w.min}
+            </span>
+          </p>
+        </div>
+      </div>
+    </header>
+    <div class="blatt hell uk-blatt">
+      <div class="prosa">
+        {b.data.hinweis && <p class="hinweis">{w.hinweis}</p>}
+        <Content />
+      </div>
+    </div>
+  </article>
+  <a class="blatt dunkel naechstes" href={weg(lang, 'gedanken', n.slug)}>
+    <span class="wann">{w.weiter}</span>
+    <strong>{n.data.titel}</strong>
+    <span>{n.data.unter}</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  </a>
+</Unterseite>

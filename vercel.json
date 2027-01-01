@@ -1,0 +1,673 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
+        }
+      ]
+    },
+    {
+      "source": "/filme/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/projects/studynexus.html",
+      "destination": "/projekte/studynexus/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/phishing-defender.html",
+      "destination": "/projekte/phishing-defender/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/community-software.html",
+      "destination": "/projekte/community-software/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/portfolio-meta.html",
+      "destination": "/projekte/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/html-cv.html",
+      "destination": "/projekte/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/archive.html",
+      "destination": "/projekte/",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts/architektur-vor-syntax.html",
+      "destination": "/gedanken/architektur-vor-syntax/",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts/supabase-berechtigungen-grants-rls.html",
+      "destination": "/gedanken/supabase-berechtigungen/",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts/v3-managed-relaunch.html",
+      "destination": "/gedanken/",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts/index.html",
+      "destination": "/gedanken/",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/projekte/",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts",
+      "destination": "/gedanken/",
+      "permanent": true
+    },
+    {
+      "source": "/roadmap.html",
+      "destination": "/projekte/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/changelog.html",
+      "destination": "/projekte/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/studynexus.html",
+      "destination": "/en/projects/studynexus/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/phishing-defender.html",
+      "destination": "/en/projects/phishing-defender/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/community-software.html",
+      "destination": "/en/projects/community-software/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/portfolio-meta.html",
+      "destination": "/en/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/html-cv.html",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/archive.html",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/thoughts/architektur-vor-syntax.html",
+      "destination": "/en/thoughts/architektur-vor-syntax/",
+      "permanent": true
+    },
+    {
+      "source": "/en/thoughts/supabase-berechtigungen-grants-rls.html",
+      "destination": "/en/thoughts/supabase-berechtigungen/",
+      "permanent": true
+    },
+    {
+      "source": "/en/thoughts/v3-managed-relaunch.html",
+      "destination": "/en/thoughts/",
+      "permanent": true
+    },
+    {
+      "source": "/en/thoughts/index.html",
+      "destination": "/en/thoughts/",
+      "permanent": true
+    },
+    {
+      "source": "/en/roadmap.html",
+      "destination": "/en/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/en/changelog.html",
+      "destination": "/en/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/en/index.html",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/projects/studynexus.html",
+      "destination": "/ar/projects/studynexus/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/projects/phishing-defender.html",
+      "destination": "/ar/projects/phishing-defender/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/projects/community-software.html",
+      "destination": "/ar/projects/community-software/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/projects/portfolio-meta.html",
+      "destination": "/ar/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/projects/html-cv.html",
+      "destination": "/ar/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/projects/archive.html",
+      "destination": "/ar/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/thoughts/architektur-vor-syntax.html",
+      "destination": "/ar/thoughts/architektur-vor-syntax/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/thoughts/supabase-berechtigungen-grants-rls.html",
+      "destination": "/ar/thoughts/supabase-berechtigungen/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/thoughts/v3-managed-relaunch.html",
+      "destination": "/ar/thoughts/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/thoughts/index.html",
+      "destination": "/ar/thoughts/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/roadmap.html",
+      "destination": "/ar/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/changelog.html",
+      "destination": "/ar/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/index.html",
+      "destination": "/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/impressum.html",
+      "destination": "/impressum/",
+      "permanent": true
+    },
+    {
+      "source": "/datenschutz.html",
+      "destination": "/datenschutz/",
+      "permanent": true
+    },
+    {
+      "source": "/thanks.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/maintenance.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/cv.pdf",
+      "destination": "/docs/lebenslauf-yusef-bach.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/projects/studynexus",
+      "destination": "/projekte/studynexus/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/studynexus/",
+      "destination": "/projekte/studynexus/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/phishing-defender",
+      "destination": "/projekte/phishing-defender/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/phishing-defender/",
+      "destination": "/projekte/phishing-defender/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/community-software",
+      "destination": "/projekte/community-software/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/community-software/",
+      "destination": "/projekte/community-software/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/portfolio-meta",
+      "destination": "/projekte/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/portfolio-meta/",
+      "destination": "/projekte/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/html-cv",
+      "destination": "/projekte/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/html-cv/",
+      "destination": "/projekte/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/archive",
+      "destination": "/projekte/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/archive/",
+      "destination": "/projekte/",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts/architektur-vor-syntax",
+      "destination": "/gedanken/architektur-vor-syntax/",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts/architektur-vor-syntax/",
+      "destination": "/gedanken/architektur-vor-syntax/",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts/supabase-berechtigungen-grants-rls",
+      "destination": "/gedanken/supabase-berechtigungen/",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts/supabase-berechtigungen-grants-rls/",
+      "destination": "/gedanken/supabase-berechtigungen/",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts/v3-managed-relaunch",
+      "destination": "/gedanken/",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts/v3-managed-relaunch/",
+      "destination": "/gedanken/",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts/",
+      "destination": "/gedanken/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/",
+      "destination": "/projekte/",
+      "permanent": true
+    },
+    {
+      "source": "/roadmap",
+      "destination": "/projekte/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/roadmap/",
+      "destination": "/projekte/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/changelog",
+      "destination": "/projekte/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/changelog/",
+      "destination": "/projekte/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/portfolio-meta",
+      "destination": "/en/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/portfolio-meta/",
+      "destination": "/en/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/html-cv",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/html-cv/",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/archive",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/archive/",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/thoughts/supabase-berechtigungen-grants-rls",
+      "destination": "/en/thoughts/supabase-berechtigungen/",
+      "permanent": true
+    },
+    {
+      "source": "/en/thoughts/supabase-berechtigungen-grants-rls/",
+      "destination": "/en/thoughts/supabase-berechtigungen/",
+      "permanent": true
+    },
+    {
+      "source": "/en/thoughts/v3-managed-relaunch",
+      "destination": "/en/thoughts/",
+      "permanent": true
+    },
+    {
+      "source": "/en/thoughts/v3-managed-relaunch/",
+      "destination": "/en/thoughts/",
+      "permanent": true
+    },
+    {
+      "source": "/en/roadmap",
+      "destination": "/en/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/en/roadmap/",
+      "destination": "/en/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/en/changelog",
+      "destination": "/en/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/en/changelog/",
+      "destination": "/en/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/projects/portfolio-meta",
+      "destination": "/ar/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/projects/portfolio-meta/",
+      "destination": "/ar/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/projects/html-cv",
+      "destination": "/ar/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/projects/html-cv/",
+      "destination": "/ar/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/projects/archive",
+      "destination": "/ar/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/projects/archive/",
+      "destination": "/ar/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/thoughts/supabase-berechtigungen-grants-rls",
+      "destination": "/ar/thoughts/supabase-berechtigungen/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/thoughts/supabase-berechtigungen-grants-rls/",
+      "destination": "/ar/thoughts/supabase-berechtigungen/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/thoughts/v3-managed-relaunch",
+      "destination": "/ar/thoughts/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/thoughts/v3-managed-relaunch/",
+      "destination": "/ar/thoughts/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/roadmap",
+      "destination": "/ar/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/roadmap/",
+      "destination": "/ar/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/changelog",
+      "destination": "/ar/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/changelog/",
+      "destination": "/ar/projects/diese-website/",
+      "permanent": true
+    },
+    {
+      "source": "/thanks",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/thanks/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/maintenance",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/maintenance/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/Phishing_Defender_UseCases_YusefBachK.pdf",
+      "destination": "/docs/phishing-defender-anwendungsfaelle.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/images/ui/hero-profile.jpg",
+      "destination": "/bilder/yusef-bach.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/ui/hero-profile.webp",
+      "destination": "/bilder/yusef-bach.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/ui/about-profile.jpg",
+      "destination": "/bilder/yusef-bach.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/ui/about-profile.webp",
+      "destination": "/bilder/yusef-bach.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/ui/profile.jpg",
+      "destination": "/bilder/yusef-bach.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/ui/profile.webp",
+      "destination": "/bilder/yusef-bach.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/ui/logo.png",
+      "destination": "/icon-512.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/ui/logo.webp",
+      "destination": "/icon-512.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/ui/preview.png",
+      "destination": "/bilder/yusef-bach-karte-de.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/manifest.json",
+      "destination": "/site.webmanifest",
+      "permanent": true
+    },
+    {
+      "source": "/en/impressum.html",
+      "destination": "/impressum/",
+      "permanent": true
+    },
+    {
+      "source": "/en/impressum",
+      "destination": "/impressum/",
+      "permanent": true
+    },
+    {
+      "source": "/en/impressum/",
+      "destination": "/impressum/",
+      "permanent": true
+    },
+    {
+      "source": "/en/datenschutz.html",
+      "destination": "/datenschutz/",
+      "permanent": true
+    },
+    {
+      "source": "/en/datenschutz",
+      "destination": "/datenschutz/",
+      "permanent": true
+    },
+    {
+      "source": "/en/datenschutz/",
+      "destination": "/datenschutz/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/impressum.html",
+      "destination": "/impressum/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/impressum",
+      "destination": "/impressum/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/impressum/",
+      "destination": "/impressum/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/datenschutz.html",
+      "destination": "/datenschutz/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/datenschutz",
+      "destination": "/datenschutz/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/datenschutz/",
+      "destination": "/datenschutz/",
+      "permanent": true
+    }
+  ]
+}

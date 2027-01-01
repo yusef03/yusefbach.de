@@ -1,0 +1,33 @@
+---
+import Unterseite from '../layouts/Unterseite.astro';
+import Roboter from '../components/Roboter.astro';
+import { worte } from '../content/seiten';
+import { langs, pfad } from '../content/texte';
+---
+
+<Unterseite
+  lang="de"
+  titel="404 | Yusef Bach"
+  beschreibung="Diese Seite gibt es nicht."
+  wege={pfad}
+  index={false}
+  alternativen={false}
+>
+  <section class="uk uk-404">
+    <div class="uk-innen">
+      <h1 class="nur-vorlesen">404</h1>
+      <Roboter class="uk-robo denkt" />
+      <ul>
+        {langs.map((l) => (
+          <li lang={l} dir={l === 'ar' ? 'rtl' : 'ltr'}>
+            <h2>{worte[l].fehlt}</h2>
+            <p>{worte[l].fehltP}</p>
+            <a class="knopf leise" href={pfad[l]}>
+              {worte[l].start}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Unterseite>
